@@ -1,6 +1,6 @@
 {
   "name": "gitmaster",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Skills to work through GitMaster review comments and to create and run agent reviewers",
   "homepage": "https://github.com/gustavofsantos/git-master",
   "repository": "https://github.com/gustavofsantos/git-master-ai"
