@@ -1,0 +1,13 @@
+{
+  "name": "gitmaster",
+  "owner": {
+    "name": "GitMaster"
+  },
+  "plugins": [
+    {
+      "name": "gitmaster",
+      "source": "gitmaster",
+      "description": "Skills to work through GitMaster review comments and to create and run agent reviewers"
+    }
+  ]
+}
