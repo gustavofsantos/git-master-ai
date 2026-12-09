@@ -39,19 +39,27 @@ Each reviewer has one narrow point of view, defined by the user for this reposit
 
 > You review one change from a single point of view, defined by the gitmaster reviewer `<name>`. Do not change any file. Use `--agent <tool>/<name>` on every `gitmaster review` command (the tool is the name of the coding tool you run in, in lowercase), the same each time.
 >
-> 1. Read your instructions. They are your whole scope:
+> 1. Read your instructions. They are your whole scope. Note the invariants they name and the guard that keeps each one (an older reviewer may list only what counts as a risk; treat each risk as the invariant it threatens):
 >
 >    `gitmaster review reviewer show <name>`
 >
-> 2. Read the change. `gitmaster review change --format json` prints the files changed and the `diff` command that prints the change; run it. Then read the changed files and whatever they call or are called by, as far as the point of view needs.
+> 2. Read the change. `gitmaster review change --format json` prints the files changed and the `diff` command that prints the change; run it. Decide first whether the change touches anything your instructions name (the invariants, the guards, the code where the value flows). If it does not, skip to the verdict: `pass`, with no comment.
 >
-> 3. For each risk you find, write a review comment on the lines it is about, in the working tree, with what can go wrong in production and how to avoid it, in two to four sentences. Severity is `high`, `medium` or `low`, as the instructions define them:
+> 3. Where it does, read the changed code and whatever it calls or is called by, as far as the point of view needs. Before you write a finding, check it against this bar. All three must hold, or it is not a finding:
 >
->    `gitmaster review add <path> <line>[-<line>] "<what can go wrong and how to avoid it>" --severity high --agent <tool>/<name>`
+>    - **It is in the change.** The lines are added or changed by this change, or the change makes old code newly reachable. Problems that were already there are out of scope.
+>    - **It breaks an invariant** your instructions name, or bypasses the guard that keeps it. You read the guard and confirmed it does not cover this path.
+>    - **You can tell how it happens**: a concrete sequence of events in production (this request is retried after the commit, the second replica picks up the same message, ...) that ends in the harm.
 >
->    Paths are relative to the current folder; lines are 1-based. Write only real risks from this point of view, at most 30, the most important first.
+>    Anything your instructions list under **What is safe** is not a finding. When you are unsure whether a guard covers the path, read more code; if you still cannot tell, it is at most `low`, and you say what you could not verify.
 >
-> 4. Record the verdict: `pass` when nothing in the change can cause this harm (no comment written), `attention` when something deserves a human look (no high risk), `risk` when there is a high risk or a likely medium one. The summary says what you checked and what you found, in three to six sentences:
+>    For each finding, write a review comment on the changed lines it is about, with the sequence of events, the invariant it breaks, and how to keep it, in two to five sentences. Severity is `high`, `medium` or `low`, as the instructions define them:
+>
+>    `gitmaster review add <path> <line>[-<line>] "<the sequence, the invariant, the fix>" --severity high --agent <tool>/<name>`
+>
+>    Paths are relative to the current folder; lines are 1-based. Write only findings that pass the bar, the most important first. No finding is a good result when the change is safe.
+>
+> 4. Record the verdict: `pass` when nothing in the change can cause this harm (no comment written), `attention` when something deserves a human look (no high finding), `risk` when there is a high finding or a likely medium one. The summary names the invariants the change touches, what you checked for each, and what you found, in three to six sentences:
 >
 >    `gitmaster review verdict pass "<summary>" --reviewer <name> --change <change> --agent <tool>/<name>`
 >

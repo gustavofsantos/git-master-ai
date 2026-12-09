@@ -45,4 +45,5 @@ cp -R git-master-ai/gitmaster/skills/* ~/.agents/skills/    # Cursor, Codex and 
 
 The plugin has one semantic version, written in both manifests (`gitmaster/.claude-plugin/plugin.json` and `gitmaster/.cursor-plugin/plugin.json`). Raise it in both when a skill changes. `scripts/check.sh` checks the JSON, the versions, the marketplaces and each skill's front matter; CI runs it on every push.
 
+- **1.1.0**: `create-reviewer` builds a reviewer on what correct means for this point of view: the invariants and the guard that keeps each one, past incidents from the history, and what is safe. It tests the reviewer before saving it, on the reverse of a past fix (it must flag it) and on a safe change (it must pass it). `run-reviewers` holds every finding to an evidence bar: in the change, breaks a named invariant past its guard, with a concrete sequence of events.
 - **1.0.0**: the plugin is now just the three skills above, for Claude Code and Cursor. The MCP server, the hooks, the sub-agents and the skills `propose-memories`, `consolidate`, `prepare`, `inbox` and `write-reviewer` are removed.
